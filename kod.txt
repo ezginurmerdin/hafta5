@@ -1,0 +1,30 @@
+create database bakkal;
+create table urunler(
+urun_id int primary key,
+urun_adi nchar(20),
+alıs_fiyat float,
+satıs_fiyat float,
+stok_miktari int,
+kategori_id int);
+create table musteriler(
+musteri_id int primary key,
+musteri_adi int,
+musteri_soyadi int,
+musteri_adres int,
+musteri_telefon int);
+create table alıs(
+alıs_id int primary key,
+tedarikci_id int,
+urun_id int,
+urun_miktar int,
+toplam_fiyat int);
+create table tedarikci(
+tedarikci_id int primary key,
+urun_id int,
+alıs_fiyat int);
+create table satıs(
+musteri_id int,
+satıs_id int primary key,
+urun_id int,
+urun_miktar int,
+toplam_fiyat int);
